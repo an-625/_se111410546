@@ -1,0 +1,22 @@
+{
+  "name": "guestbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test:server": "docker compose run --rm server-test",
+    "test:server:unit": "docker compose run --rm server-test cargo test --lib",
+    "test:server:api": "docker compose run --rm server-test cargo test --test api",
+    "test:client": "npm --prefix client run test",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test": "npm run test:server && npm run test:client && npm run test:e2e",
+    "up": "docker compose up --build",
+    "down": "docker compose down --remove-orphans",
+    "down:clean": "docker compose down -v --remove-orphans"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}

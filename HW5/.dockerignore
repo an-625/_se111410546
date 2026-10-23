@@ -1,0 +1,9 @@
+**/node_modules
+client/dist
+server/target
+.git
+.gitignore
+test-results
+playwright-report
+__pycache__
+*.pyc

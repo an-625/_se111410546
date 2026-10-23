@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+server/target/
+test-results/
+playwright-report/
+.env
+__pycache__/
+*.pyc
