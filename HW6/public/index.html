@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guestbook · Cloudflare Workers</title>
+    <meta
+      name="description"
+      content="A guestbook built with Cloudflare Workers, D1 and vanilla JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <main class="container">
+      <header class="hero">
+        <span class="badge">Cloudflare Workers · D1</span>
+        <h1>Guestbook</h1>
+        <p>Leave a note for everyone who visits. Your message is stored in Cloudflare D1.</p>
+      </header>
+
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Sign the guestbook</h2>
+        <form id="guestbook-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              maxlength="50"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              maxlength="500"
+              rows="4"
+              placeholder="Say hello…"
+              required
+            ></textarea>
+            <div class="counter"><span id="char-count">0</span>/500</div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn">Post message</button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="messages" aria-labelledby="messages-title">
+        <div class="messages-head">
+          <h2 id="messages-title">Recent messages</h2>
+          <span id="count" class="count"></span>
+        </div>
+        <div id="list" class="list">
+          <p class="empty">Loading messages…</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Built with <a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noreferrer">Cloudflare Workers</a>
+        and <a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noreferrer">D1</a>.
+      </footer>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
